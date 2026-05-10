@@ -2,18 +2,21 @@ import clsx from "clsx";
 
 export const button = (variant: string) =>
   clsx(
-    "flex cursor-pointer gap-2 rounded px-2 py-2 text-left text-xs transition-colors duration-200",
+    "flex cursor-pointer justify-between gap-2 rounded px-2 py-1 text-left text-xs transition-colors duration-200",
     {
-      "hover:bg-stone-200": variant === "primary",
+      "hover:bg-stone-200 hover:text-indigo-700": variant === "primary",
     },
     {
       "border border-stone-200 hover:bg-stone-100": variant === "secondary",
     },
     {
-      "flex h-8 w-8 items-center justify-center rounded-xl bg-green-500 text-white hover:bg-green-600":
+      "flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-700 text-white hover:bg-indigo-500":
         variant === "send",
     },
     {
       "cursor-not-allowed opacity-50": variant === "pending",
+    },
+    {
+      "bg-stone-200 text-indigo-700": variant === "primary-selected",
     },
   );

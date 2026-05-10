@@ -1,1 +1,10 @@
 @import "tailwindcss";
+
+@font-face {
+  font-family: Chillax;
+  src: url("/fonts/Chillax-Variable.woff2") format("woff2");
+}
+
+@theme {
+  --font-chillax: "Chillax", sans-serif;
+}

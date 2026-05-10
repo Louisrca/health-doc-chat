@@ -14,6 +14,7 @@ import { useParams } from "react-router";
 import MarkdownPreview from "@uiw/react-markdown-preview";
 import { useConversation } from "../../context/ConversationContext";
 import type { ConversationEntry } from "../../types/conversations/conversation.type";
+import { HiOutlineArrowNarrowDown } from "react-icons/hi";
 
 type Inputs = {
   message: string;
@@ -57,9 +58,10 @@ const Chat = () => {
     setConversationHistory(entries);
   }, [messages, id]);
 
-  const { register, handleSubmit } = useForm<Inputs>();
+  const { register, handleSubmit, resetField } = useForm<Inputs>();
 
   const onSubmit: SubmitHandler<Inputs> = (data) => {
+    resetField("message");
     postMessage(data.message, {
       onSuccess: (res) => {
         setConversationHistory((prev) => [
@@ -74,66 +76,72 @@ const Chat = () => {
 
   return (
     <div className={styles.container}>
-      <div className={styles.messagesContainer(isEmpty)}>
-        {isEmpty ? (
-          <Card>
-            <p className="text-center">
-              Poser une question relative aux documents uploadés pour obtenir
-              des réponses précises et pertinentes ou ajouter de nouveaux
-              documents.
-            </p>
-            <InputFile />
-          </Card>
-        ) : (
-          <div className="w-full">
-            <h1 className={styles.chatTitle}>{conversationName}</h1>
-
-            {conversationHistory.map((entry, index) => (
-              <div
-                key={index}
-                className="mt-8 flex justify-center first-of-type:mt-12"
-              >
+      <div className={styles.chatContent}>
+        <div className={styles.messagesContainer(isEmpty)}>
+          {isEmpty ? (
+            <div className={styles.empytContainer}>
+              <div className="flex flex-col items-center justify-center">
+                <p className="mb-4 text-2xl font-bold text-stone-700">
+                  Bonjour ! 👋 <br />
+                </p>
                 <Card>
-                  <p className="w-full text-left">
-                    <strong>Q:</strong> {entry.question}
+                  <p className="text-center">
+                    Ajoute de nouveaux documents ou pose une question
+                    directement dans le chat pour commencer la conversation.
                   </p>
-                  <p>
-                    <strong>A:</strong>{" "}
-                    <MarkdownPreview
-                      source={entry.answer}
-                      style={{ fontSize: "0.75rem" }}
-                    />
-                  </p>
-                  {entry.sources.length > 0 && (
-                    <div>
-                      <strong>Sources:</strong>
-                      <ul>
-                        {entry.sources.map((source, idx) => (
-                          <li key={idx}>{JSON.stringify(source)}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
+                  <InputFile />
                 </Card>
               </div>
-            ))}
-          </div>
-        )}
+            </div>
+          ) : (
+            <div className="flex w-full flex-col items-center gap-4">
+              <h1 className={styles.chatTitle}>{conversationName}</h1>
+
+              {conversationHistory.map((entry, index) => (
+                <div
+                  key={index}
+                  className="mt-8 flex w-4/6 flex-col items-center justify-center gap-4 first-of-type:mt-18"
+                >
+                  <div className="max-w-2/3 justify-items-end self-end">
+                    <Card variant="question">
+                      <p className="word-break w-full">{entry.question}</p>
+                    </Card>
+                  </div>
+
+                  <div className="w-full">
+                    <Card variant="answer">
+                      <MarkdownPreview
+                        source={entry.answer}
+                        style={{
+                          fontSize: "0.75rem",
+                          backgroundColor: "transparent",
+                        }}
+                      />
+                    </Card>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+        <form
+          className={styles.inputContainer}
+          onSubmit={handleSubmit(onSubmit)}
+        >
+          <input
+            type="text"
+            aria-multiline="true"
+            placeholder="Type your message..."
+            className={styles.input}
+            {...register("message", { required: true })}
+          />
+          <Button
+            variant={isPending ? "pending" : "send"}
+            icon={buttonIcon}
+            isSubmit={true}
+          />
+        </form>
       </div>
-      <form className={styles.inputContainer} onSubmit={handleSubmit(onSubmit)}>
-        <input
-          type="text"
-          aria-multiline="true"
-          placeholder="Type your message..."
-          className={styles.input}
-          {...register("message", { required: true })}
-        />
-        <Button
-          variant={isPending ? "pending" : "send"}
-          icon={buttonIcon}
-          isSubmit={true}
-        />
-      </form>
     </div>
   );
 };

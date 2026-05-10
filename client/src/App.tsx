@@ -4,7 +4,7 @@ import SideBar from "./components/Sidebar/SideBar";
 
 function App() {
   return (
-    <div className="flex h-screen bg-white">
+    <div className="flex h-screen bg-olive-50">
       <SideBar />
       <main className="flex-1">
         <Routes>

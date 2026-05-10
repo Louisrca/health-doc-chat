@@ -10,8 +10,25 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+const content =
+  "This is a card component. It can be used to display content in a styled container.";
+
 export const Primary: Story = {
   args: {
-    children: "Content of the card",
+    children: content,
+  },
+};
+
+export const Question: Story = {
+  args: {
+    children: content,
+    variant: "question",
+  },
+};
+
+export const Answer: Story = {
+  args: {
+    children: content,
+    variant: "answer",
   },
 };

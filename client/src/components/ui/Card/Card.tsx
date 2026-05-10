@@ -1,7 +1,12 @@
 import * as styles from "./styles";
 
-const Card = ({ children }: { children: React.ReactNode }) => {
-  return <div className={styles.container}>{children}</div>;
+type CardProps = {
+  children: React.ReactNode;
+  variant?: "primary" | "question" | "answer";
+};
+
+const Card = ({ children, variant = "primary" }: CardProps) => {
+  return <div className={styles.container(variant)}>{children}</div>;
 };
 
 export default Card;

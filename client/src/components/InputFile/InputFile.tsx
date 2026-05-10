@@ -1,15 +1,27 @@
+import Snackbar from "@mui/material/Snackbar";
+import { type ChangeEvent, useEffect, useState } from "react";
+import { HiOutlineUpload } from "react-icons/hi";
+import { useUploadFile } from "../../context/UploadFileContext";
 import * as styles from "./styles";
-import { HiOutlinePlusSm } from "react-icons/hi";
-import { useUploadDocument } from "../../api/upload";
-import type { ChangeEvent } from "react";
+import { HiOutlineX } from "react-icons/hi";
+import CircularProgress from "@mui/material/CircularProgress";
 
 const InputFile = () => {
-  const { mutate: uploadDocument, isPending, isSuccess } = useUploadDocument();
+  const { uploadDocument, isPending, isSuccess } = useUploadFile();
+  const [snackbarOpen, setSnackbarOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isPending && isSuccess) setSnackbarOpen(true);
+  }, [isPending, isSuccess]);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) uploadDocument(file);
+    if (!file || isPending) return;
+    uploadDocument(file);
+    e.target.value = "";
   };
+
+  const handleCloseSnackbar = () => setSnackbarOpen(false);
 
   return (
     <div className={styles.container}>
@@ -22,15 +34,31 @@ const InputFile = () => {
       />
       <label htmlFor="file-upload" className={styles.label}>
         <span>{isPending ? "Uploading..." : "Upload File"}</span>
-        <span>
-          <HiOutlinePlusSm className="h-4 w-4" />
+        <span className="flex items-center justify-center">
+          {isPending ? (
+            <CircularProgress
+              aria-label="Loading…"
+              size={14}
+              sx={{
+                color: "#432dd7",
+              }}
+            />
+          ) : (
+            <HiOutlineUpload className="h-4 w-4 text-indigo-700" />
+          )}
         </span>
-        {isSuccess && (
-          <div className="mt-2 rounded-md bg-green-100 p-2 text-sm text-green-700">
-            Fichier uploadé avec succès
-          </div>
-        )}
       </label>
+      <Snackbar
+        open={snackbarOpen}
+        autoHideDuration={6000}
+        onClose={handleCloseSnackbar}
+        message="Fichier uploadé avec succès"
+        action={
+          <span className="cursor-pointer" onClick={handleCloseSnackbar}>
+            <HiOutlineX />
+          </span>
+        }
+      />
     </div>
   );
 };

@@ -12,8 +12,6 @@ const uploadDocument = async (file: File): Promise<Document> => {
   const formData = new FormData();
   formData.append("file", file);
 
-  console.log("🚀 ~ uploadDocument ~ file:", file);
-
   const response = await fetch("/api/v1/documents", {
     method: "POST",
     body: formData,

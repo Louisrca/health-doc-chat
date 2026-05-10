@@ -1,0 +1,41 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+
+export type Document = {
+  id: string;
+  name: string;
+  size: number;
+  createdAt: string;
+  _count: { chunks: number };
+};
+
+const uploadDocument = async (file: File): Promise<Document> => {
+  const formData = new FormData();
+  formData.append("file", file);
+
+  console.log("🚀 ~ uploadDocument ~ file:", file);
+
+  const response = await fetch("/api/v1/documents", {
+    method: "POST",
+    body: formData,
+  });
+  if (!response.ok) throw new Error("Failed to upload document");
+  return response.json();
+};
+
+const getDocuments = async (): Promise<Document[]> => {
+  const response = await fetch("/api/v1/documents");
+  if (!response.ok) throw new Error("Failed to fetch documents");
+  return response.json();
+};
+
+export const useGetDocuments = () => {
+  return useQuery({ queryKey: ["documents"], queryFn: getDocuments });
+};
+
+export const useUploadDocument = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: uploadDocument,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["documents"] }),
+  });
+};

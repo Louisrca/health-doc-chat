@@ -1,0 +1,61 @@
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { useRef } from "react";
+
+type PostMessageArgs = { message: string; conversationId?: string };
+
+const postMessage = async ({ message, conversationId }: PostMessageArgs) => {
+  const response = await fetch("/api/v1/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ question: message, conversationId }),
+  });
+  if (!response.ok) {
+    throw new Error("Failed to send message");
+  }
+  return response.json() as Promise<{
+    answer: string;
+    sources: unknown[];
+    conversationId: string;
+  }>;
+};
+
+export const usePostMessage = () => {
+  const conversationIdRef = useRef<string | undefined>(undefined);
+
+  return useMutation({
+    mutationFn: (message: string) =>
+      postMessage({ message, conversationId: conversationIdRef.current }),
+    onSuccess: (data) => {
+      conversationIdRef.current = data.conversationId;
+    },
+  });
+};
+
+export const useGetConversations = () => {
+  return useQuery({
+    queryKey: ["conversations"],
+    queryFn: async () => {
+      const response = await fetch("/api/v1/chat/conversations");
+      if (!response.ok) {
+        throw new Error("Failed to fetch conversations");
+      }
+      return response.json();
+    },
+  });
+};
+
+export const useGetMessagesByConversationId = (conversationId: string) => {
+  return useQuery({
+    queryKey: ["messages", conversationId],
+    queryFn: async () => {
+      const response = await fetch(
+        `/api/v1/chat/conversations/${conversationId}/messages`,
+      );
+      if (!response.ok) {
+        throw new Error("Failed to fetch messages");
+      }
+      return response.json();
+    },
+    enabled: !!conversationId,
+  });
+};

@@ -1,7 +1,7 @@
 import express from "express";
 import cors from "cors";
-import chatRoutes from "./routes/chat.route.js";
-import documentRoutes from "./routes/documents.route.js";
+import chatRoutes from "./routes/chat.routes.js";
+import documentRoutes from "./routes/documents.routes.js";
 
 const app = express();
 const PORT = process.env.PORT ?? 3000;

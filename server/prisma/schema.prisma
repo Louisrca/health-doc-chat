@@ -30,7 +30,8 @@ model Chunk {
 model Conversation {
   id        String    @id @default(uuid())
   createdAt DateTime  @default(now())
-  messages  Message[]
+  messages   Message[]
+  name      String    @default("New Conversation")
 }
 
 model Message {

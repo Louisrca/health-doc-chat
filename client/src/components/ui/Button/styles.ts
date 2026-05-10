@@ -13,4 +13,7 @@ export const button = (variant: string) =>
       "flex h-8 w-8 items-center justify-center rounded-xl bg-green-500 text-white hover:bg-green-600":
         variant === "send",
     },
+    {
+      "cursor-not-allowed opacity-50": variant === "pending",
+    },
   );

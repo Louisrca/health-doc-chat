@@ -4,7 +4,7 @@ import * as styles from "./styles";
 type ButtonProps = {
   children?: ReactNode;
   onClick?: () => void;
-  variant?: "primary" | "secondary" | "send";
+  variant?: "primary" | "secondary" | "send" | "pending";
   icon?: JSX.Element;
   isSubmit?: boolean;
 };

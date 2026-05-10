@@ -38,7 +38,6 @@ export const ragSearch = async (
 
   const context = chunks.map((c) => c.text).join("\n\n");
 
-  // 5. construire l'historique pour le LLM
   const conversationHistory = history.map((m) => ({
     role: m.role === "USER" ? ("user" as const) : ("assistant" as const),
     content: m.content,

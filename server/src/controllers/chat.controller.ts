@@ -69,8 +69,6 @@ export const getMessagesByConversationId = async (
   try {
     const { id } = req.params;
 
-    console.log("Received conversationId:", id);
-
     const messages = await prisma.message.findMany({
       where: { conversationId: id },
       orderBy: { createdAt: "asc" },

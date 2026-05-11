@@ -53,6 +53,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
+      "@": path.resolve(dirname, "./src"),
       "@Pages": path.resolve(dirname, "./src/pages"),
       "@Presentationals": path.resolve(
         dirname,

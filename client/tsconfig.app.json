@@ -23,6 +23,7 @@
     "baseUrl": ".",
     "ignoreDeprecations": "6.0",
     "paths": {
+      "@/*": ["./src/*"],
       "@Presentationals/*": ["src/components/presentationals/*"],
       "@UI/*": ["src/components/ui/*"],
       "@Pages/*": ["src/pages/*"],

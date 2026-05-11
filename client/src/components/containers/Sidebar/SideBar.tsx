@@ -1,11 +1,11 @@
-import { useGetConversations } from "@Api/chat";
+import { useDeleteConversation, useGetConversations } from "@Api/chat";
 import { useConversation } from "@Contexts/ConversationContext";
 import InputFile from "@Presentationals/InputFile/InputFile";
 import Button from "@UI/Button/Button";
 import { HiOutlinePlusSm } from "react-icons/hi";
+import { IoIosArrowForward } from "react-icons/io";
 import { useNavigate, useParams } from "react-router";
 import * as styles from "./styles";
-import { IoIosArrowForward } from "react-icons/io";
 
 const SideBar = () => {
   const { data: conversations } = useGetConversations();
@@ -27,6 +27,13 @@ const SideBar = () => {
 
   const isConversationSelected = (conversationId: string) => {
     return id === conversationId ? "primary-selected" : "primary";
+  };
+
+  const { mutate: deleteConversation } = useDeleteConversation();
+
+  const handleDelete = (id: string) => {
+    deleteConversation(id);
+    location.reload();
   };
 
   return (
@@ -56,13 +63,17 @@ const SideBar = () => {
         ) : (
           <div className={styles.conversationsContainer}>
             {conversations.map((conversation: { id: string; name: string }) => (
-              <Button
-                variant={isConversationSelected(conversation.id)}
-                onClick={() => handleConversationClick(conversation.id)}
-                buttonLabel={`selectionner conversation ${conversation.name}`}
-              >
-                {conversation.name}
-              </Button>
+              <>
+                <Button
+                  variant={isConversationSelected(conversation.id)}
+                  onClick={() => handleConversationClick(conversation.id)}
+                  buttonLabel={`selectionner conversation ${conversation.name}`}
+                  hasVerticalMenu
+                  handleDelete={() => handleDelete(conversation.id)}
+                >
+                  {conversation.name}
+                </Button>
+              </>
             ))}
           </div>
         )}

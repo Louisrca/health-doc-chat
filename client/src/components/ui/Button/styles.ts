@@ -2,7 +2,7 @@ import clsx from "clsx";
 
 export const button = (variant: string) =>
   clsx(
-    "flex cursor-pointer justify-between gap-2 rounded px-2 py-1 text-left text-xs transition-colors duration-200",
+    "flex cursor-pointer items-center justify-between gap-2 rounded px-2 py-1 text-left text-xs transition-colors duration-200",
     {
       "hover:bg-stone-200 hover:text-indigo-700": variant === "primary",
     },

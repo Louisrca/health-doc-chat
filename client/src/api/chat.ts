@@ -1,10 +1,11 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
+import { API_URL } from "./constants";
 
 type PostMessageArgs = { message: string; conversationId?: string };
 
 const postMessage = async ({ message, conversationId }: PostMessageArgs) => {
-  const response = await fetch("/api/v1/chat", {
+  const response = await fetch(`${API_URL}/api/v1/chat`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ question: message, conversationId }),
@@ -39,7 +40,7 @@ export const useGetConversations = () => {
   return useQuery({
     queryKey: ["conversations"],
     queryFn: async () => {
-      const response = await fetch("/api/v1/chat/conversations");
+      const response = await fetch(`${API_URL}/api/v1/chat/conversations`);
       if (!response.ok) {
         throw new Error("Failed to fetch conversations");
       }
@@ -53,7 +54,7 @@ export const useGetMessagesByConversationId = (conversationId: string) => {
     queryKey: ["messages", conversationId],
     queryFn: async () => {
       const response = await fetch(
-        `/api/v1/chat/conversations/${conversationId}/messages`,
+        `${API_URL}/api/v1/chat/conversations/${conversationId}/messages`,
       );
       if (!response.ok) {
         throw new Error("Failed to fetch messages");

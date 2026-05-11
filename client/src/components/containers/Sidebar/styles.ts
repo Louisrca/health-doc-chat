@@ -23,3 +23,4 @@ export const emptyContainer = clsx(
 export const conversationsContainer = clsx(
   "flex min-h-0 flex-1 scrollbar-none flex-col gap-2 overflow-y-auto",
 );
+export const arrowIcon = clsx("h-4 w-4 text-indigo-700");

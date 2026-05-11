@@ -19,4 +19,8 @@ export const button = (variant: string) =>
     {
       "bg-stone-200 text-indigo-700": variant === "primary-selected",
     },
+    {
+      "border border-red-200 bg-red-600 text-white hover:bg-red-700":
+        variant === "danger",
+    },
   );

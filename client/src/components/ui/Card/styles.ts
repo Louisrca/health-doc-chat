@@ -2,9 +2,9 @@ import clsx from "clsx";
 
 export const container = (variant: string) =>
   clsx(
-    "flex w-full flex-col items-center justify-center gap-2 rounded-xl p-4 text-xs",
+    "flex flex-col items-center justify-center gap-2 rounded-xl p-4 text-xs",
     {
-      "border border-indigo-400 bg-indigo-700 text-white":
+      "w-full border border-indigo-400 bg-indigo-700 text-white":
         variant === "question",
     },
     {

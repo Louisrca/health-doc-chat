@@ -5,6 +5,7 @@ import Button from "@UI/Button/Button";
 import { HiOutlinePlusSm } from "react-icons/hi";
 import { useNavigate, useParams } from "react-router";
 import * as styles from "./styles";
+import { IoIosArrowForward } from "react-icons/io";
 
 const SideBar = () => {
   const { data: conversations } = useGetConversations();
@@ -33,6 +34,13 @@ const SideBar = () => {
       <div className={styles.container}>
         <h1 className={styles.title}>Wellbe</h1>
         <InputFile />
+        <Button
+          onClick={() => navigate("/documents")}
+          icon={<IoIosArrowForward className={styles.arrowIcon} />}
+          buttonLabel="Consulter les documents"
+        >
+          Consulter les documents
+        </Button>
         <Button
           onClick={() => navigate("/")}
           icon={<HiOutlinePlusSm className={styles.plusIcon} />}

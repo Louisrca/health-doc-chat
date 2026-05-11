@@ -1,12 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-
-export type Document = {
-  id: string;
-  name: string;
-  size: number;
-  createdAt: string;
-  _count: { chunks: number };
-};
+import { type Document } from "@Types/documents/documents.type";
 
 const uploadDocument = async (file: File): Promise<Document> => {
   const formData = new FormData();
@@ -34,6 +27,19 @@ export const useUploadDocument = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: uploadDocument,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["documents"] }),
+  });
+};
+
+export const useDeleteDocument = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const response = await fetch(`/api/v1/documents/${id}`, {
+        method: "DELETE",
+      });
+      if (!response.ok) throw new Error("Failed to delete document");
+    },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["documents"] }),
   });
 };

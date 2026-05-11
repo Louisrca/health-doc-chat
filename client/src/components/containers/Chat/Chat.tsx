@@ -13,6 +13,7 @@ import { useEffect, useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { useParams } from "react-router";
 import * as styles from "./styles";
+import ContentWrapper from "@UI/ContentWrapper/ContentWrapper";
 
 const Chat = () => {
   const { id } = useParams();
@@ -71,26 +72,24 @@ const Chat = () => {
   const isEmpty = conversationHistory.length === 0;
 
   return (
-    <div className={styles.container}>
-      <div className={styles.chatContent}>
-        <div className={styles.messagesContainer(isEmpty)}>
-          {isEmpty ? (
-            <ChatMessagesPlaceholder />
-          ) : (
-            <ChatMessages
-              conversationName={conversationName}
-              conversationHistory={conversationHistory}
-            />
-          )}
-        </div>
-        <InputChat
-          register={register}
-          handleSubmit={handleSubmit}
-          onSubmit={onSubmit}
-          isPending={isPending}
-        />
+    <ContentWrapper>
+      <div className={styles.messagesContainer(isEmpty)}>
+        {isEmpty ? (
+          <ChatMessagesPlaceholder />
+        ) : (
+          <ChatMessages
+            conversationName={conversationName}
+            conversationHistory={conversationHistory}
+          />
+        )}
       </div>
-    </div>
+      <InputChat
+        register={register}
+        handleSubmit={handleSubmit}
+        onSubmit={onSubmit}
+        isPending={isPending}
+      />
+    </ContentWrapper>
   );
 };
 

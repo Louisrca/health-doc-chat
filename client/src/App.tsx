@@ -1,6 +1,7 @@
 import { Outlet, Route, Routes } from "react-router";
 import SideBar from "./components/containers/Sidebar/SideBar";
 import Home from "@Pages/home/Home";
+import Document from "@Pages/documents/Document";
 
 const Layout = () => (
   <div className="flex h-screen bg-olive-50">
@@ -17,6 +18,7 @@ function App() {
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/conversation/:id" element={<Home />} />
+        <Route path="/documents" element={<Document />} />
       </Route>
     </Routes>
   );

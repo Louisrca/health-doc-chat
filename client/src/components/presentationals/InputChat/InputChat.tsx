@@ -35,6 +35,7 @@ const InputChat = ({
         variant={isPending ? "pending" : "send"}
         icon={buttonIcon}
         isSubmit={true}
+        buttonLabel="envoyer message"
       />
     </form>
   );

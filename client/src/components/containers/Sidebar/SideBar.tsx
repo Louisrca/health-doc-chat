@@ -1,10 +1,10 @@
-import { useNavigate, useParams } from "react-router";
 import { useGetConversations } from "@Api/chat";
+import { useConversation } from "@Contexts/ConversationContext";
 import InputFile from "@Presentationals/InputFile/InputFile";
 import Button from "@UI/Button/Button";
-import * as styles from "./styles";
-import { useConversation } from "@Contexts/ConversationContext";
 import { HiOutlinePlusSm } from "react-icons/hi";
+import { useNavigate, useParams } from "react-router";
+import * as styles from "./styles";
 
 const SideBar = () => {
   const { data: conversations } = useGetConversations();
@@ -24,7 +24,7 @@ const SideBar = () => {
     navigate(`/conversation/${conversationId}`);
   };
 
-  const isSelected = (conversationId: string) => {
+  const isConversationSelected = (conversationId: string) => {
     return id === conversationId ? "primary-selected" : "primary";
   };
 
@@ -36,6 +36,7 @@ const SideBar = () => {
         <Button
           onClick={() => navigate("/")}
           icon={<HiOutlinePlusSm className={styles.plusIcon} />}
+          buttonLabel="Nouvelle conversation"
         >
           Nouvelle conversation
         </Button>
@@ -48,8 +49,9 @@ const SideBar = () => {
           <div className={styles.conversationsContainer}>
             {conversations.map((conversation: { id: string; name: string }) => (
               <Button
-                variant={isSelected(conversation.id)}
+                variant={isConversationSelected(conversation.id)}
                 onClick={() => handleConversationClick(conversation.id)}
+                buttonLabel={`selectionner conversation ${conversation.name}`}
               >
                 {conversation.name}
               </Button>

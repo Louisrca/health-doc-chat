@@ -46,5 +46,6 @@ export const SendVariant: Story = {
     children: buttonIcon,
     onClick: handleButtonClick,
     variant: "send",
+    buttonLabel: "send message",
   },
 };

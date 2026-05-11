@@ -7,6 +7,7 @@ type ButtonProps = {
   variant?: "primary" | "secondary" | "send" | "pending" | "primary-selected";
   icon?: JSX.Element;
   isSubmit?: boolean;
+  buttonLabel?: string;
 };
 
 const Button = ({
@@ -15,12 +16,15 @@ const Button = ({
   variant = "primary",
   icon,
   isSubmit = false,
+  buttonLabel,
 }: ButtonProps) => {
   return (
     <button
       className={styles.button(variant)}
       onClick={onClick}
       type={isSubmit ? "submit" : "button"}
+      id={buttonLabel}
+      aria-label={buttonLabel}
     >
       {children && <span>{children}</span>}
       {icon && <span>{icon}</span>}

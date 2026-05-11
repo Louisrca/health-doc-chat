@@ -56,4 +56,18 @@ export default defineConfig({
       },
     ],
   },
+  resolve: {
+    alias: {
+      "@Pages": path.resolve(dirname, "./src/pages"),
+      "@Presentationals": path.resolve(
+        dirname,
+        "./src/components/presentationals",
+      ),
+      "@UI": path.resolve(dirname, "./src/components/ui"),
+      "@Containers": path.resolve(dirname, "./src/components/containers"),
+      "@Contexts": path.resolve(dirname, "./src/contexts"),
+      "@Types": path.resolve(dirname, "./src/types"),
+      "@Api": path.resolve(dirname, "./src/api"),
+    },
+  },
 });

@@ -4,8 +4,8 @@ import "./index.css";
 import App from "./App.tsx";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter } from "react-router";
-import { ConversationProvider } from "./context/ConversationContext.tsx";
-import { UploadFileProvider } from "./context/UploadFileContext.tsx";
+import { ConversationProvider } from "@Contexts/ConversationContext.tsx";
+import { UploadFileProvider } from "@Contexts/UploadFileContext.tsx";
 
 const queryClient = new QueryClient();
 

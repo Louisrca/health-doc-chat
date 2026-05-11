@@ -1,6 +1,6 @@
 import { Route, Routes } from "react-router";
-import Chat from "./components/Chat/Chat";
-import SideBar from "./components/Sidebar/SideBar";
+import SideBar from "./components/containers/Sidebar/SideBar";
+import Home from "@Pages/home/Home";
 
 function App() {
   return (
@@ -8,8 +8,8 @@ function App() {
       <SideBar />
       <main className="flex-1">
         <Routes>
-          <Route path="/" element={<Chat />} />
-          <Route path="/conversation/:id" element={<Chat />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/conversation/:id" element={<Home />} />
         </Routes>
       </main>
     </div>

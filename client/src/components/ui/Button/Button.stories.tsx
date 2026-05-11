@@ -4,7 +4,6 @@ import Button from "./Button";
 import { HiArrowSmUp } from "react-icons/hi";
 
 const meta = {
-  title: "UI/Button",
   component: Button,
 } satisfies Meta<typeof Button>;
 

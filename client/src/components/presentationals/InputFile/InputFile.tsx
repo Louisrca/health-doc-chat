@@ -1,7 +1,7 @@
 import Snackbar from "@mui/material/Snackbar";
 import { type ChangeEvent, useEffect, useState } from "react";
 import { HiOutlineUpload } from "react-icons/hi";
-import { useUploadFile } from "../../context/UploadFileContext";
+import { useUploadFile } from "@Contexts/UploadFileContext";
 import * as styles from "./styles";
 import { HiOutlineX } from "react-icons/hi";
 import CircularProgress from "@mui/material/CircularProgress";
@@ -34,7 +34,7 @@ const InputFile = () => {
       />
       <label htmlFor="file-upload" className={styles.label}>
         <span>{isPending ? "Uploading..." : "Upload File"}</span>
-        <span className="flex items-center justify-center">
+        <span className={styles.labelContainerIcon}>
           {isPending ? (
             <CircularProgress
               aria-label="Loading…"
@@ -44,7 +44,7 @@ const InputFile = () => {
               }}
             />
           ) : (
-            <HiOutlineUpload className="h-4 w-4 text-indigo-700" />
+            <HiOutlineUpload className={styles.uploadIcon} />
           )}
         </span>
       </label>
@@ -54,7 +54,7 @@ const InputFile = () => {
         onClose={handleCloseSnackbar}
         message="Fichier uploadé avec succès"
         action={
-          <span className="cursor-pointer" onClick={handleCloseSnackbar}>
+          <span className={styles.closeButton} onClick={handleCloseSnackbar}>
             <HiOutlineX />
           </span>
         }

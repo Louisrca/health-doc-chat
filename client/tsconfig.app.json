@@ -19,7 +19,18 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
-    "noFallthroughCasesInSwitch": true
+    "noFallthroughCasesInSwitch": true,
+    "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
+    "paths": {
+      "@Presentationals/*": ["src/components/presentationals/*"],
+      "@UI/*": ["src/components/ui/*"],
+      "@Pages/*": ["src/pages/*"],
+      "@Containers/*": ["src/components/containers/*"],
+      "@Contexts/*": ["src/contexts/*"],
+      "@Types/*": ["src/types/*"],
+      "@Api/*": ["src/api/*"]
+    }
   },
   "include": ["src"]
 }

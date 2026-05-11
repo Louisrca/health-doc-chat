@@ -12,6 +12,7 @@ export const container = (variant: string) =>
         variant === "primary",
     },
     {
-      "w-full border border-olive-50 bg-olive-100": variant === "answer",
+      "w-full border border-olive-50 bg-olive-100 text-olive-800":
+        variant === "answer",
     },
   );

@@ -53,6 +53,7 @@ const InputFile = () => {
         autoHideDuration={6000}
         onClose={handleCloseSnackbar}
         message="Fichier uploadé avec succès"
+        
         action={
           <span className={styles.closeButton} onClick={handleCloseSnackbar}>
             <HiOutlineX />

@@ -40,7 +40,7 @@ const ChatMessages = ({
               </Card>
             ) : (
               <span className={styles.loadingDots}>
-                <span className={styles.logo}>Wellbe </span> est entrain de
+                <span className={styles.logo}>Wellbi </span> est entrain de
                 répondre...
               </span>
             )}

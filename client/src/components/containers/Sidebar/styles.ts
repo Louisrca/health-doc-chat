@@ -9,7 +9,7 @@ export const container = clsx(
 );
 
 export const title = clsx(
-  "font-chillax text-2xl font-extrabold text-indigo-700",
+  "font-chillax cursor-pointer text-2xl font-extrabold text-indigo-700",
 );
 
 export const plusIcon = clsx("h-4 w-4 text-indigo-700");

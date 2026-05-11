@@ -4,8 +4,6 @@ node_modules
 
 src/generated
 
-/prisma/migrations
-
 docker-compose.yml
 
 dist

@@ -81,3 +81,22 @@ export const getMessagesByConversationId = async (
       .json({ error: "Erreur lors de la récupération des messages" });
   }
 };
+
+export const deleteConversation = async (
+  req: Request<{ id: string }>,
+  res: Response,
+) => {
+  try {
+    const { id } = req.params;
+
+    await prisma.message.deleteMany({ where: { conversationId: id } });
+    await prisma.conversation.delete({ where: { id } });
+
+    res.status(200).json({ message: "Conversation supprimée avec succès" });
+  } catch (error) {
+    console.error(error);
+    res
+      .status(500)
+      .json({ error: "Erreur lors de la suppression de la conversation" });
+  }
+};

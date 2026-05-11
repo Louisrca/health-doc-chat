@@ -64,8 +64,6 @@ export const getMessagesByConversationId = async (
   req: Request<{ id: string }>,
   res: Response,
 ) => {
-  console.log("🚀 ~ getMessagesByConversationId ~ req:", req);
-
   try {
     const { id } = req.params;
 

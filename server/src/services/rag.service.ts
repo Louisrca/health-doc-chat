@@ -1,7 +1,7 @@
 import OpenAI from "openai";
 import { embedText } from "./embedding.service.js";
 import { prisma } from "../db/prisma.js";
-import { Message } from "../../generated/prisma/index.js";
+import { Message } from "../generated/prisma/index.js";
 import { ChunkResult, RagResult, Source } from "../models/chunks.js";
 
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });

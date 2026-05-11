@@ -30,7 +30,8 @@ const InputFile = () => {
         id="file-upload"
         accept=".pdf"
         className="hidden"
-        onChange={handleChange}
+        onChange={isPending ? undefined : handleChange}
+        disabled={isPending}
       />
       <label htmlFor="file-upload" className={styles.label}>
         <span>{isPending ? "Uploading..." : "Upload File"}</span>
@@ -53,7 +54,6 @@ const InputFile = () => {
         autoHideDuration={6000}
         onClose={handleCloseSnackbar}
         message="Fichier uploadé avec succès"
-        
         action={
           <span className={styles.closeButton} onClick={handleCloseSnackbar}>
             <HiOutlineX />

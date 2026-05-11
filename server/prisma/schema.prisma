@@ -13,6 +13,7 @@ model Document {
   id        String   @id @default(uuid())
   name      String
   size      Int
+  fileData  Bytes
   createdAt DateTime @default(now())
   chunks    Chunk[]
 }

@@ -16,6 +16,9 @@ export const uploadDocument = async (req: Request, res: Response) => {
       data: {
         name: file.originalname,
         size: file.size,
+        fileData: Buffer.from(
+          file.buffer,
+        ) as unknown as Uint8Array<ArrayBuffer>,
       },
     });
 
@@ -46,6 +49,34 @@ export const getDocuments = async (req: Request, res: Response) => {
     res.status(200).json(documents);
   } catch (error) {
     res.status(500).json({ error: "Erreur lors de la récupération" });
+  }
+};
+
+export const downloadDocument = async (
+  req: Request<{ id: string }>,
+  res: Response,
+) => {
+  try {
+    const { id } = req.params;
+
+    const document = await prisma.document.findUnique({
+      where: { id },
+      select: { name: true, fileData: true },
+    });
+
+    if (!document) {
+      res.status(404).json({ error: "Document introuvable" });
+      return;
+    }
+
+    res.setHeader("Content-Type", "application/pdf");
+    res.setHeader(
+      "Content-Disposition",
+      `attachment; filename="${encodeURIComponent(document.name)}"`,
+    );
+    res.status(200).send(Buffer.from(document.fileData));
+  } catch (error) {
+    res.status(500).json({ error: "Erreur lors du téléchargement" });
   }
 };
 

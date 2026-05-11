@@ -1,6 +1,7 @@
 import { type Document } from "@Types/documents/documents.type";
 import Button from "@UI/Button/Button";
 import * as styles from "./styles";
+import { useDownloadDocument } from "@/api/upload";
 
 type DocumentListProps = {
   documents: Document[];
@@ -8,6 +9,8 @@ type DocumentListProps = {
 };
 
 const DocumentList = ({ documents, onDelete }: DocumentListProps) => {
+  const { mutate: downloadDocument } = useDownloadDocument();
+
   return (
     <div className={styles.container}>
       <ul className={styles.list}>
@@ -19,6 +22,9 @@ const DocumentList = ({ documents, onDelete }: DocumentListProps) => {
             chunks
             <Button onClick={() => onDelete(doc.id)} variant="danger">
               Supprimer
+            </Button>
+            <Button onClick={() => downloadDocument({ id: doc.id, name: doc.name })} variant="primary">
+              Télécharger
             </Button>
           </li>
         ))}

@@ -27,10 +27,12 @@ const ConversationDropDownMenu = ({
       <DropdownMenuTrigger className={styles.container}>
         <FiMoreVertical className={styles.icon} />
       </DropdownMenuTrigger>
-      <DropdownMenuContent>
+      <DropdownMenuContent className={styles.menuContent}>
         <DropdownMenuGroup>
-          <DropdownMenuLabel>My Account</DropdownMenuLabel>
-          <DropdownMenuItem onClick={handleDelete}>Delete</DropdownMenuItem>
+          <DropdownMenuLabel>Action</DropdownMenuLabel>
+          <DropdownMenuItem onClick={handleDelete}>
+            Supprimer la conversation
+          </DropdownMenuItem>
         </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>

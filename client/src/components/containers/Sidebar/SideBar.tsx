@@ -32,7 +32,7 @@ const SideBar = () => {
   return (
     <aside className={styles.aside}>
       <div className={styles.container}>
-        <h1 className={styles.title}>Wellbe</h1>
+        <h1 className={styles.title}>Wellbi</h1>
         <InputFile />
         <Button
           onClick={() => navigate("/documents")}

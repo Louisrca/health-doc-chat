@@ -1,7 +1,7 @@
 import clsx from "clsx";
 
 export const empytContainer = clsx(
-  "flex flex-col items-center justify-center gap-6",
+  "mx-4 flex flex-col items-center justify-center gap-6",
 );
 
 export const content = clsx("flex flex-col items-center justify-center");

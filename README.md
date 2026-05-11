@@ -1,6 +1,6 @@
 # Health Doc Chat
 
-Une application de chat RAG (Retrieval-Augmented Generation) spécialisée en santé au travail. Uploadez vos documents PDF (fiches de sécurité, procédures RH, rapports médicaux...) et posez vos questions en langage naturel : l'IA répond en s'appuyant exclusivement sur vos documents et cite ses sources.
+Une application de chat spécialisée en santé au travail. Uploadez vos documents PDF (fiches de sécurité, procédures RH, rapports médicaux...) et posez vos questions en langage naturel : l'IA répond en s'appuyant exclusivement sur vos documents uploadé et cite ses sources.
 
 ---
 

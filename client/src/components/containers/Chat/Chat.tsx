@@ -15,14 +15,13 @@ import { useParams } from "react-router";
 import * as styles from "./styles";
 
 const Chat = () => {
-  const { mutate: postMessage, isPending } = usePostMessage();
+  const { id } = useParams();
+  const { mutate: postMessage, isPending } = usePostMessage(id);
   const [conversationHistory, setConversationHistory] = useState<
     ConversationEntry[]
   >([]);
 
   const { conversationName, setConversationName } = useConversation();
-
-  const { id } = useParams();
   const { data: conversations } = useGetConversations();
 
   useEffect(() => {
@@ -55,10 +54,14 @@ const Chat = () => {
 
   const onSubmit: SubmitHandler<InputsChat> = (data) => {
     resetField("message");
+    setConversationHistory((prev) => [
+      ...prev,
+      { question: data.message, answer: "", sources: [] },
+    ]);
     postMessage(data.message, {
       onSuccess: (res) => {
         setConversationHistory((prev) => [
-          ...prev,
+          ...prev.slice(0, -1),
           { question: data.message, answer: res.answer, sources: res.sources },
         ]);
       },

@@ -8,8 +8,6 @@ export const chatContent = clsx(
 
 export const messagesContainer = (isEmpty: boolean) =>
   clsx(
-    "flex flex-1 scrollbar-none scrollbar-thumb-stone-300 flex-col items-center gap-2 overflow-y-auto pb-4",
+    "flex w-4/6 flex-1 scrollbar-none scrollbar-thumb-stone-300 flex-col items-center gap-2 overflow-y-auto pb-4",
     isEmpty && "justify-center",
   );
-
-

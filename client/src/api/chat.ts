@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 
 type PostMessageArgs = { message: string; conversationId?: string };
 
@@ -19,8 +19,12 @@ const postMessage = async ({ message, conversationId }: PostMessageArgs) => {
   }>;
 };
 
-export const usePostMessage = () => {
-  const conversationIdRef = useRef<string | undefined>(undefined);
+export const usePostMessage = (initialConversationId?: string) => {
+  const conversationIdRef = useRef<string | undefined>(initialConversationId);
+
+  useEffect(() => {
+    conversationIdRef.current = initialConversationId;
+  }, [initialConversationId]);
 
   return useMutation({
     mutationFn: (message: string) =>

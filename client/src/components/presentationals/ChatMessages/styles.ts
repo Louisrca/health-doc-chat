@@ -12,6 +12,10 @@ export const messageContainer = clsx(
 
 export const questionContainer = clsx("max-w-2/3 justify-items-end self-end");
 
-export const questionContent = clsx("word-break w-full");
+export const questionContent = clsx("w-full text-justify");
 
 export const answerContainer = clsx("w-full");
+
+export const loadingDots = clsx("animate-pulse text-sm text-olive-700");
+
+export const logo = clsx("font-chillax text-lg font-extrabold text-indigo-700");

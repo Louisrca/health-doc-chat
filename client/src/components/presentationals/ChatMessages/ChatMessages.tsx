@@ -27,16 +27,23 @@ const ChatMessages = ({
           </div>
 
           <div className={styles.answerContainer}>
-            <Card variant="answer">
-              <MarkdownPreview
-                source={entry.answer}
-                style={{
-                  fontSize: "0.75rem",
-                  backgroundColor: "transparent",
-                  color: "#4b5563",
-                }}
-              />
-            </Card>
+            {entry.answer ? (
+              <Card variant="answer">
+                <MarkdownPreview
+                  source={entry.answer}
+                  style={{
+                    fontSize: "0.75rem",
+                    backgroundColor: "transparent",
+                    color: "#4b5563",
+                  }}
+                />
+              </Card>
+            ) : (
+              <span className={styles.loadingDots}>
+                <span className={styles.logo}>Wellbe </span> est entrain de
+                répondre...
+              </span>
+            )}
           </div>
         </div>
       ))}

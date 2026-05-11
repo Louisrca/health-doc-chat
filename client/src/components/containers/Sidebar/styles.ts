@@ -14,7 +14,7 @@ export const title = clsx(
 
 export const plusIcon = clsx("h-4 w-4 text-indigo-700");
 
-export const separator = clsx("h-[0.05rem] w-full bg-stone-300");
+export const separator = clsx("h-[0.05rem] w-full rounded-full bg-stone-300");
 
 export const emptyContainer = clsx(
   "flex h-16 items-center justify-center text-xs text-stone-500",

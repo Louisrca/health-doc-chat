@@ -2,6 +2,7 @@ import ContentWrapper from "@UI/ContentWrapper/ContentWrapper";
 import { useGetDocuments, useDeleteDocument } from "@Api/upload";
 import DocumentList from "@Presentationals/DocumentsList/DocumentsList";
 import * as styles from "./styles";
+import EmptyMessagesPlaceholder from "@/components/presentationals/EmptyMessagesPlaceholder/EmptyMessagesPlaceholder";
 
 const UploadedDocuments = () => {
   const { data: documents, isLoading, error } = useGetDocuments();
@@ -9,12 +10,15 @@ const UploadedDocuments = () => {
   return (
     <ContentWrapper>
       <div className={styles.container}>
-        {/* <h1 className={styles.title}>
-          Documents chargés
-        </h1> */}
+        <h2 className={styles.title}>Documents téléchargés</h2>
+
         {isLoading && <p>Chargement de vos documents...</p>}
         {error && <p>Error: {error.message}</p>}
-        {documents && documents.length === 0 && <p>Aucun document chargé.</p>}
+        {documents && documents.length === 0 && (
+          <span className="mt-8">
+            <EmptyMessagesPlaceholder description="Tes documents apparaîtront ici. Importe un fichier pour que l'IA puisse s'appuyer sur tes données." />
+          </span>
+        )}
         {documents && documents.length > 0 && (
           <DocumentList documents={documents} onDelete={deleteDocument} />
         )}

@@ -5,5 +5,5 @@ export const container = clsx(
 );
 
 export const title = clsx(
-  "font-chillax text-md absolute w-2/3 bg-white px-3 py-3 text-left font-semibold text-indigo-700 after:pointer-events-none after:absolute after:right-0 after:-bottom-6 after:left-0 after:h-6 after:bg-gradient-to-b after:from-white after:to-transparent",
+  "font-chillax mt-10 w-full shrink-0 pb-2 text-lg font-bold text-indigo-700",
 );

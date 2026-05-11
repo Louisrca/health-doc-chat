@@ -5,7 +5,7 @@ import {
 } from "@Api/chat";
 import { useConversation } from "@Contexts/ConversationContext";
 import ChatMessages from "@Presentationals/ChatMessages/ChatMessages";
-import ChatMessagesPlaceholder from "@Presentationals/ChatMessagesPlaceholder/ChatMessagesPlaceholder";
+import EmptyMessagesPlaceholder from "@/components/presentationals/EmptyMessagesPlaceholder/EmptyMessagesPlaceholder";
 import InputChat from "@Presentationals/InputChat/InputChat";
 import type { ConversationEntry } from "@Types/conversations/conversation.type";
 import type { InputsChat } from "@Types/messages/messages.type";
@@ -75,7 +75,7 @@ const Chat = () => {
     <ContentWrapper>
       <div className={styles.messagesContainer(isEmpty)}>
         {isEmpty ? (
-          <ChatMessagesPlaceholder />
+          <EmptyMessagesPlaceholder isHelloMessageEnabled />
         ) : (
           <ChatMessages
             conversationName={conversationName}

@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import ChatMessagesPlaceholder from "./ChatMessagesPlaceholder";
+import EmptyMessagesPlaceholder from "./EmptyMessagesPlaceholder";
 
 const meta = {
-  component: ChatMessagesPlaceholder,
-} satisfies Meta<typeof ChatMessagesPlaceholder>;
+  component: EmptyMessagesPlaceholder,
+} satisfies Meta<typeof EmptyMessagesPlaceholder>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

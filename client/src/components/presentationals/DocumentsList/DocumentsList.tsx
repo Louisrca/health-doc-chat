@@ -10,7 +10,6 @@ type DocumentListProps = {
 const DocumentList = ({ documents, onDelete }: DocumentListProps) => {
   return (
     <div className={styles.container}>
-      <h2 className={styles.title}>Documents téléchargés</h2>
       <ul className={styles.list}>
         {documents.map((doc) => (
           <li key={doc.id} className={styles.listItem}>

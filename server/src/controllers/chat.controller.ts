@@ -30,7 +30,7 @@ export const sendMessage = async (req: Request, res: Response) => {
       orderBy: { createdAt: "asc" },
     });
 
-    const { answer, sources } = await ragSearch(question, history);
+    const { answer, sources } = await ragSearch(question, history, conversationId);
 
     await prisma.message.createMany({
       data: [
